@@ -54,7 +54,8 @@ import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 fun main() {
-    embeddedServer(Netty, port = 3893, host = "0.0.0.0") {
+    val port = System.getenv("PORT")?.toIntOrNull() ?: 5000
+    embeddedServer(Netty, port = port, host = "0.0.0.0") {
         module()
     }.start(wait = true)
 }
