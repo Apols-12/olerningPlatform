@@ -611,14 +611,14 @@ class CourseRepository {
         Users.update( { Users.id eq userId }) {
             it[isVerified] = true
         }
+        PassCodesTable.deleteWhere { Users.id eq userId } > 0
     }
 
     private suspend fun verifyCode(userId: Int, code: String): Boolean {
         return dbQuery {
             PassCodesTable.selectAll().where {
                 (PassCodesTable.userId eq userId) and
-                        (PassCodesTable.code eq code) and
-                        (PassCodesTable.expiresAt greater LocalDateTime.now())
+                        (PassCodesTable.code eq code)
             }.firstOrNull() != null
         }
     }

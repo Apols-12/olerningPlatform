@@ -932,6 +932,7 @@ fun Application.authRoutes(
                 if (isSuccess) {
                     call.respondRedirect("/?message=Your email has been verify", true)
                 } else {
+                    authService.deleteUser(user.userId)
                     call.respondRedirect("/verify-email?error=Failed to verify the email", true)
                 }
             } catch (e: Exception) {

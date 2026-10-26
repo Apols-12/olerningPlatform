@@ -10,6 +10,7 @@ import io.ktor.server.response.respondRedirect
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.routing
+import io.ktor.server.sessions.clear
 import io.ktor.server.sessions.get
 import io.ktor.server.sessions.sessions
 import io.ktor.server.sessions.set
@@ -548,6 +549,7 @@ fun Application.profileRoutes(
             val deleted = authService.deleteUser(id)
 
             if(deleted) {
+                call.sessions.clear<UserSession>()
                 call.respondRedirect("/register", true)
             }
 
